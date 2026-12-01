@@ -1,6 +1,35 @@
 /* Chat widget: opens the panel, sends the last 8 messages to /api/chat, shows the reply.
-   Every failure ends in a visible message with the WhatsApp number. */
+   Every failure ends in a visible message with the WhatsApp number.
+   formatMessage is pure and exported for tests/chat-format.test.mjs; the DOM part only runs in a browser. */
 (function () {
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+// Hosts the bot may link to. A markdown link to anywhere else shows its text only, so an
+// injected prompt can't make the bot hand a visitor a clickable phishing link.
+const LINK_HOSTS=new Set(['rayyankhan.dev','www.rayyankhan.dev','wa.me','linkedin.com','www.linkedin.com','github.com']);
+function safeHref(url){
+  const full=/^https?:\/\//i.test(url)?url:'https://'+url;
+  try{ const u=new URL(full); return (u.protocol==='https:'||u.protocol==='http:')&&LINK_HOSTS.has(u.hostname)?u.href:null; }
+  catch(e){ return null; }
+}
+function link(href,text){return '<a href="'+esc(href)+'" target="_blank" rel="noopener">'+text+'</a>';}
+const LINKS=/\[([^\]\n]+)\]\(([^)\s]+)\)|(?<![\w\/.@-])((?:https?:\/\/)?(?:www\.)?rayyankhan\.dev(?:\/[\w\-\/#]*[\w\/#])?)/g;
+
+// Escapes everything first, then turns **bold**, [text](url), bare rayyankhan.dev/... and newlines
+// into markup. Links are for the assistant only: a visitor's own text stays plain.
+function formatMessage(content,{links=true}={}){
+  let out=esc(content).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
+  if(links){
+    out=out.replace(LINKS,(m,text,url,bare)=>{
+      const h=safeHref((bare||url).replace(/&amp;/g,'&'));
+      return h?link(h,bare||text):(bare||text);
+    });
+  }
+  return out.replace(/\n/g,'<br>');
+}
+if(typeof module==='object'&&module.exports) module.exports={formatMessage};
+if(typeof document==='undefined') return;
+
 const BOT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M8 14h.01M16 14h.01"/></svg>';
 const WA='+92 333 9778846';
 const bubble=document.getElementById('chatBubble'), panel=document.getElementById('chatPanel'),
@@ -9,11 +38,10 @@ const bubble=document.getElementById('chatBubble'), panel=document.getElementByI
       sugEl=document.getElementById('chatSuggestions'), notif=document.getElementById('chatNotif');
 let messages=[], greeted=false;
 
-function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function add(role,content){
   const d=document.createElement('div');
   d.className='msg'+(role==='user'?' user':'');
-  const body=esc(content).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>');
+  const body=formatMessage(content,{links:role==='assistant'});
   d.innerHTML = role==='assistant'
     ? '<div class="msg-avatar">'+BOT+'</div><div class="msg-bubble">'+body+'</div>'
     : '<div class="msg-bubble">'+body+'</div>';
