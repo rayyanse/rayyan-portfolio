@@ -624,7 +624,7 @@ MOTION_FLAG = "(function(){var d=document.documentElement;if(!matchMedia('(prefe
 BOOT_FLAG = "(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var b=false;try{b=!sessionStorage.getItem('booted')}catch(e){}if(b){d.classList.add('booting');setTimeout(function(){d.classList.remove('booting')},4500)}})();"
 
 HOME_TITLE = f"{NAME}: AI Automation Engineer Portfolio, Lahore"
-HOME_DESC = f"The portfolio of {NAME} (Rayyan Khan), who builds AI agents, voice assistants and automation pipelines that run business operations without manual work."
+HOME_DESC = f"{NAME} (Rayyan Khan) builds AI agents, Urdu voice agents, WhatsApp bots and automation pipelines that run business work on their own."
 STACK = ["n8n", "Make.com", "Claude", "Gemini", "Groq", "OpenRouter", "LiveKit", "ElevenLabs", "Tavily", "WhatsApp API",
          "Google Calendar", "Supabase", "Next.js", "Three.js", "Python"]
 SCENES_JS = '<script src="/assets/scenes.js" defer></script>\n'
@@ -636,6 +636,10 @@ PHOTO_ALT = f"{NAME}, AI systems engineer in Lahore"
 NUM_WORDS = {4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
 # Homepage case order. FEATURED cards span the full width; the rest pair up two by two.
 HOME_CASES = ["jennifer", "call-stream", "al-munir", "sebastian", "bresco", "whatsapp-lead-system"]
+# One order everywhere: case numbers, menu, footer, "next case" links and the sitemap all follow the
+# homepage, so "Case 001" is the first card a visitor sees.
+assert sorted(HOME_CASES) == sorted(CASE_BY), "HOME_CASES must list every case study exactly once"
+CASES = [CASE_BY[slug] for slug in HOME_CASES]
 FEATURED = {"jennifer": "Flagship", "sebastian": "Hackathon build"}
 TINTS = ["t-a", "t-b", "t-c", "t-e", "t-d", "t-a"]
 # Homepage "More builds": a short pick of the strongest non-case projects; the archive has the rest.
@@ -727,7 +731,7 @@ def foot(scripts: str = "") -> str:
       <div><div class="me-line"><img src="{PHOTO}" alt="" width="40" height="40" loading="lazy" />{NAME}</div><p class="lede" style="font-size:.9rem;margin-top:14px">Rayyan Khan's portfolio of AI systems that do real work. {len(PROJECTS)} shipped, most with a walkthrough film.</p></div>
       <div><h3>Case studies</h3>{work}</div>
       <div><h3>Services</h3>{serv}<a href="/projects">All {len(PROJECTS)} projects</a></div>
-      <div><h3>Elsewhere</h3><a href="/about">About</a><a href="{RESUME_PDF}">Résumé</a><a href="mailto:{EMAIL}">Email</a><a href="https://www.linkedin.com/in/rayyan45/" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/rayyanse" rel="me noopener" target="_blank">GitHub</a><a href="{UPWORK}" rel="me noopener" target="_blank">Upwork</a><a href="/seo-ray">SEO-Ray</a></div>
+      <div><h3>Elsewhere</h3><a href="/about">About</a><a href="{RESUME_PDF}">Résumé</a><a href="mailto:{EMAIL}">Email</a><a href="https://www.linkedin.com/in/rayyan45/" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/rayyanse" rel="me noopener" target="_blank">GitHub</a><a href="{UPWORK}" rel="me noopener" target="_blank">Upwork</a><a href="/seo-ray">SEO-Ray</a><a href="/privacy">Privacy</a></div>
     </div>
     <div class="foot-base"><span>© 2026 {NAME}</span><span>AI systems engineer · Lahore, PK · remote</span></div>
   </div>
@@ -1399,7 +1403,7 @@ def not_found_page() -> str:
 # ================================================================== project archive
 
 def project_card(p: dict) -> str:
-    short = p["title"].split(" — ")[0]
+    short = p["title"].split(": ")[0]
     if p.get("viz"):  # the project's animated scene (assets/scenes.js)
         media = f'<div class="pj-media proj-viz" data-viz="{p["viz"]}" aria-hidden="true"></div>'
     elif p["film"]:
