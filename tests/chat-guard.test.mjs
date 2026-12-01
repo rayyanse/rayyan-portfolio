@@ -59,3 +59,14 @@ test('rate limiter blocks after the limit and resets after the window', () => {
   t = 1000;
   assert.equal(isLimited('a'), false, 'window reset');
 });
+
+test('daily limiter (as used by /api/chat) blocks the 61st message and resets after a day', () => {
+  let t = 0;
+  const day = 24 * 60 * 60 * 1000;
+  const isOverDaily = createRateLimiter({ limit: 60, windowMs: day, now: () => t });
+  for (let i = 0; i < 60; i++) { assert.equal(isOverDaily('1.2.3.4'), false); t += 60 * 1000; }
+  assert.equal(isOverDaily('1.2.3.4'), true);
+  assert.equal(isOverDaily('5.6.7.8'), false);
+  t = day;
+  assert.equal(isOverDaily('1.2.3.4'), false);
+});
