@@ -24,12 +24,15 @@ UPWORK = "https://www.upwork.com/freelancers/~010f3dc36382e38053"
 ROOT = Path(__file__).resolve().parent.parent
 # Publish date of these pages and their films (sitemap lastmod, and the day part of FILM_UPLOADED).
 FILM_DATE = "2026-11-16"
+# sitemap lastmod of the generated pages: bump it whenever their content changes (a service can
+# still set its own "lastmod"). 2026-12-01: titles, case order, short answers, comparison page.
+PAGES_DATE = "2026-12-01"
 # VideoObject uploadDate. Google wants a full ISO 8601 datetime with a timezone, not a bare date
 # (Search Console flags "missing a timezone" / "invalid datetime"). +05:00 is Pakistan time.
 FILM_UPLOADED = f"{FILM_DATE}T00:00:00+05:00"
 # Pages written by hand (not by this script) that still belong in sitemap.xml: (path, lastmod).
 # /privacy is left out on purpose: it is noindex, because it outranked the homepage for "rayyankhan.dev".
-HAND_PAGES = [("/seo-ray", "2026-11-23")]
+HAND_PAGES = [("/seo-ray", "2026-12-01")]
 SAMPLE = "Walkthrough film · names and numbers are sample data"
 
 e = html.escape
@@ -230,14 +233,13 @@ SERVICES = [
         # lead-flow scene and floating cards, which covered each other. Sample names, labelled as example data.
         "status": "Taking AI automation projects in Lahore",
         "ticker": ["WhatsApp bots", "Urdu voice calls", "Roman Urdu replies", "n8n workflows", "AI CRM", "Lead scoring", "PDF quotes on WhatsApp", "Google Calendar booking"],
-        "lastmod": "2026-11-25",
         "motion": True,  # hero float + cursor tilt, lifting cards (Rayyan asked for more animation, 2026-11-25)
         "area": [{"@type": "City", "name": "Lahore"}, "Pakistan"],
         "whatsapp": True,
         "glass": [("2", "Lahore client builds: Bresco Properties and Al Munir UPVC"), ("Urdu", "voice calls and Roman Urdu WhatsApp replies")],
         "nums": [("24/7", "answering, after the office closes"), ("1", "person from the first audit to the handoff"), ("Free", "first audit for Lahore businesses")],
         "label": "Service · AI automation in Lahore",
-        "title": "AI Automation in Lahore: WhatsApp, Urdu Voice, AI Agents",
+        "title": "AI Automation in Lahore: WhatsApp Bots, Calling Agents, CRMs",
         "description": "AI automation for Lahore businesses: WhatsApp bots, Urdu AI calling agents, n8n workflows and AI CRMs, built by a freelance developer in Johar Town.",
         "h1": ["AI automation", "for Lahore businesses,", '<span class="grad">built by someone you can meet.</span>'],
         "lede": "I'm Agha Muhammad Rayyan Khan, a freelance AI automation developer in Johar Town, Lahore. I build WhatsApp bots, Urdu AI calling agents, n8n workflows and AI CRMs that answer your leads, qualify them and update your records, for Lahore businesses like Bresco Properties and Al Munir UPVC.",
@@ -284,7 +286,7 @@ SERVICES = [
         "glass": [("2", "languages the agents talk in: Urdu and English"), ("0", "new numbers needed with Call Stream")],
         "nums": [("20+", "systems shipped, each with a walkthrough film"), ("8", "industry demo films for Call Stream"), ("24/7", "answering, with no office hours")],
         "label": "Service · AI voice agents",
-        "title": "AI Voice Agent Developer: Urdu and English Call Agents",
+        "title": "AI Voice Agents That Answer, Book and Call Back",
         "description": "AI voice agents that answer your phone in Urdu or English, book appointments into your calendar and call leads back, even on your existing number.",
         "h1": ["AI voice agents", "that answer in Urdu", '<span class="grad">and book the slot.</span>'],
         "lede": "I build voice agents that answer your phone, hold a real conversation in Urdu or English, check your calendar and book the appointment. They can run on your existing mobile number, with no SIP trunk and no new number.",
@@ -401,7 +403,6 @@ SERVICES = [
                    ("⚡", "page.speed", "Phone load: 2.0 s"), ("3D", "viewer.ready", "3D product viewer loaded"),
                    ("GSC", "sitemap.sent", "Sitemap submitted to Google"), ("✓", "site.live", "Live on your own domain")],
         "ticker": ["Next.js", "React", "Three.js", "GSAP", "AI chat assistant", "WhatsApp lead capture", "Schema and sitemap", "Fast on phones"],
-        "lastmod": "2026-11-25",
         "motion": True,  # hero float + cursor tilt, lifting cards (Rayyan asked for more animation, 2026-11-25)
         "area": [{"@type": "City", "name": "Lahore"}, "Pakistan", "Worldwide"],
         "whatsapp": True,
@@ -465,7 +466,6 @@ SERVICES = [
                    ("GSC", "sitemap.sent", "Sitemap submitted to Google"), ("⚡", "speed.check", "Phone load 4.3 s → 2.0 s"),
                    ("MAP", "profile.updated", "Business Profile categories set"), ("↑", "rank.check", "Monthly rank check done")],
         "ticker": ["SEO-Ray audits", "Google Search Console", "Bing Webmaster Tools", "Lighthouse", "Core Web Vitals", "Structured data", "Google Business Profile", "Rank tracking"],
-        "lastmod": "2026-11-25",
         "motion": True,  # hero float + cursor tilt, lifting cards (Rayyan asked for more animation, 2026-11-25)
         "area": [{"@type": "City", "name": "Lahore"}, "Pakistan"],
         "whatsapp": True,
@@ -623,7 +623,7 @@ MOTION_FLAG = "(function(){var d=document.documentElement;if(!matchMedia('(prefe
 # Boot screen once per session (homepage). site.js runs it and clears the flag; the 4.5 s cap keeps a failed script from hiding the page.
 BOOT_FLAG = "(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var b=false;try{b=!sessionStorage.getItem('booted')}catch(e){}if(b){d.classList.add('booting');setTimeout(function(){d.classList.remove('booting')},4500)}})();"
 
-HOME_TITLE = f"{NAME}: AI Automation Engineer Portfolio, Lahore"
+HOME_TITLE = f"{NAME}: AI Automation Engineer"
 HOME_DESC = f"{NAME} (Rayyan Khan) builds AI agents, Urdu voice agents, WhatsApp bots and automation pipelines that run business work on their own."
 STACK = ["n8n", "Make.com", "Claude", "Gemini", "Groq", "OpenRouter", "LiveKit", "ElevenLabs", "Tavily", "WhatsApp API",
          "Google Calendar", "Supabase", "Next.js", "Three.js", "Python"]
@@ -724,6 +724,7 @@ def foot(scripts: str = "") -> str:
     """Footer, film dialog, chat widget and scripts. `scripts` adds page-specific ones (scenes, the 3D network)."""
     work = "".join(f'<a href="/work/{c["slug"]}">{e(c["name"])}</a>' for c in CASES)
     serv = "".join(f'<a href="/{s["slug"]}">{e(SERVICE_NAMES[s["slug"]])}</a>' for s in SERVICES)
+    serv += f'<a href="/{COMPARE["slug"]}">{e(COMPARE["link"])}</a>'
     return f"""</main>
 <footer>
   <div class="container">
@@ -1042,6 +1043,30 @@ def extra_section(x: dict, i: int) -> str:
 """
 
 
+# One page per search in <title>: SEO-Ray's keyword.cannibalized (2026-12-01) found three titles
+# holding "Urdu AI voice agent". Owners: "Urdu ... voice/calling agent" /ai-calling-agent-pakistan,
+# "AI automation Lahore" /ai-automation-lahore, "AI agent developer" /ai-agents-automation,
+# "AI automation engineer" the homepage. Keep other titles off those exact word sets.
+
+# The FAQ answer shown right under the hero, by its index in the page's faq list (default 0).
+# AI answers quote mostly from the top third of a page (SEO-Ray content.answer_buried), so the
+# strongest buyer question goes up there; the rest stay in the FAQ further down.
+LEAD_FAQ = {"ai-automation-lahore": 4, "ai-voice-agents": 1, "ai-calling-agent-pakistan": 1,
+            "website-developer-lahore": 3, "seo-services-lahore": 4}
+
+
+def lead_answer(q: str, a: str) -> str:
+    return f"""
+<section class="sec" style="padding-bottom:0" aria-labelledby="qa-h">
+  <div class="container">
+    <div class="sec-head">
+      <div><div class="label" data-rv>Short answer</div><h2 id="qa-h" data-rv>{e(q)}</h2></div>
+      <div class="side"><p class="lede" data-rv>{e(a)}</p></div>
+    </div>
+  </div>
+</section>"""
+
+
 def service_page(s: dict) -> str:
     path = f"/{s['slug']}"
     name = SERVICE_NAMES[s["slug"]]
@@ -1062,7 +1087,9 @@ def service_page(s: dict) -> str:
         proof = f'    <div class="tiles">{"".join(project_tile(by[x], own_link=True) for x in s["proof_projects"])}</div>'
     else:
         proof = '    <div class="works">\n' + "\n".join(work_card(x, TINTS[i % len(TINTS)]) for i, x in enumerate(s["proof"])) + "\n    </div>"
-    faq = "".join(f'<details data-rv><summary><h3>{e(q)}</h3><i aria-hidden="true"></i></summary><div class="a"><p>{e(a)}</p></div></details>' for q, a in s["faq"])
+    lead = LEAD_FAQ.get(s["slug"], 0)
+    rest = [qa for i, qa in enumerate(s["faq"]) if i != lead]
+    faq = "".join(f'<details data-rv><summary><h3>{e(q)}</h3><i aria-hidden="true"></i></summary><div class="a"><p>{e(a)}</p></div></details>' for q, a in rest)
     num = f"{order.index(s['slug']) + 1:02d}"
     img = s.get("hero_img")
     still = img.get("src", "/og.png") if img else f"/films/{s['film']}.jpg"
@@ -1070,7 +1097,7 @@ def service_page(s: dict) -> str:
     return head(s["title"], s["description"], path, f"{SITE}{still}", schema, preload=PHOTO if img and (img.get("viz") or img.get("dash")) else still) + sub_hero(
         crumbs=[("Home", "/"), (name, None)], label=f"Service {num} / {len(SERVICES):02d} · {name}", lines=s["h1"], lede=s["lede"],
         actions=actions, chips=[], facts=s["glass"], film=s["film"], poster=s["film"], name=name, tall=s["tall"], note=s["note"], start=0,
-        image=img, float_=s.get("motion", False), status=s.get("status"), events=s.get("events"), ticker=s.get("ticker")) + f"""
+        image=img, float_=s.get("motion", False), status=s.get("status"), events=s.get("events"), ticker=s.get("ticker")) + lead_answer(*s["faq"][lead]) + f"""
 
 <section class="sec" aria-labelledby="offer-h">
   <div class="container">
@@ -1381,6 +1408,100 @@ def about_contact() -> str:
 
 # ================================================================== 404
 
+# ================================================================== comparison page
+# The "which is better" page AI answers lean on (SEO-Ray content.no_comparison_page, 2026-12-01).
+# Every cell is a fact stated elsewhere on this site (the Call Stream case study and the calling
+# agent page) or general knowledge about the option. No prices: none are published here, and
+# made-up numbers are worse than none.
+COMPARE = {
+    "slug": "sim-vs-sip-trunk-vs-retell",
+    "link": "SIM vs SIP trunk vs Retell",
+    "title": "SIM vs SIP Trunk vs Retell: Phone Lines for Urdu Voice AI",
+    "description": "Three ways to put an Urdu voice AI on a phone line in Pakistan: a normal SIM, a SIP trunk or Retell AI. What each needs and which business it suits.",
+    "h1": ["Normal SIM, SIP trunk", "or Retell?", '<span class="grad">Pick your phone line.</span>'],
+    "lede": "An Urdu voice AI is only half the job. It needs a phone line to answer and call from, and in Pakistan that's where most projects stall. I've shipped on two of these three, and the third is what a business moves to when it outgrows the first. Here's how they compare.",
+    "options": ["Normal SIM (Call Stream)", "SIP trunk", "Retell AI"],
+    "rows": [
+        ("What you need", "An Android phone and the Pakistani SIM you already use.",
+         "A SIP trunk from a carrier, which means PTA paperwork and weeks of procurement.",
+         "A Retell account and a phone line it can reach: a number bought through the platform, or your own SIP trunk."),
+        ("Your number", "Stays the same. Customers keep calling the number on your shop board.",
+         "Usually a brand new number nobody has called yet.",
+         "Whatever line you connect, so it depends on which of the other two you pick."),
+        ("Calls at once", "One per SIM. Fine for around 20 calls a day, not 200.",
+         "Many at once, sized with the carrier. Built for volume.",
+         "Many at once, limited by the line you connect."),
+        ("Urdu", "Yes, both ways: callers are answered in Urdu and leads are called back in Urdu.",
+         "The trunk is only the line. Urdu depends on the AI agent you connect to it.",
+         "Yes, Retell supports Urdu conversations."),
+        ("Who's calling", "The caller's real number travels with the call, so the agent knows who it is.",
+         "Caller ID comes through the carrier.",
+         "Caller ID comes through the line you connect."),
+        ("Where I've used it", "Call Stream, built with Shahwaiz. Bresco Properties uses it to call every lead.",
+         "Not yet for a client. When a business outgrows one SIM, we plan a proper line together.",
+         "Al Munir UPVC: a Retell agent calls each new lead, asks what they need and logs the outcome."),
+        ("Best for", "A business doing tens of calls a day that wants AI on the number it already has.",
+         "Call centres and businesses with heavy call volume that can wait for the paperwork.",
+         "Calling leads back, for teams that want a managed voice platform."),
+    ],
+    "pick": [
+        ("Pick a normal SIM", "if customers already call one mobile number and you get tens of calls a day, not hundreds. It's the quickest way to put AI on the number people already know."),
+        ("Pick a SIP trunk", "if you run many calls at once, like a call centre, and can wait for the PTA paperwork and procurement."),
+        ("Pick Retell", "if you mostly call leads back and want a managed platform. You still need a line it can reach."),
+    ],
+    "related": [("/work/call-stream", "Call Stream case study"), ("/work/al-munir", "Al Munir UPVC case study"),
+                ("/ai-calling-agent-pakistan", "Urdu AI calling agent"), ("/ai-voice-agents", "AI voice agents")],
+}
+
+
+def compare_page() -> str:
+    c = COMPARE
+    path = f"/{c['slug']}"
+    schema = [
+        {"@type": "Article", "@id": f"{SITE}{path}#article", "headline": c["title"], "description": c["description"],
+         "url": f"{SITE}{path}", "author": person(), "dateModified": PAGES_DATE},
+        crumbs_schema([("Home", "/"), (c["link"], path)]),
+    ]
+    head_row = '<th scope="col"><span class="sr-only">What it takes</span></th>' + "".join(f'<th scope="col">{e(o)}</th>' for o in c["options"])
+    body = "".join("<tr>" + f'<th scope="row">{e(r[0])}</th>' + "".join(f"<td>{e(x)}</td>" for x in r[1:]) + "</tr>" for r in c["rows"])
+    pick = "".join(f'<li data-rv><span class="n">{i + 1:02d}</span><h3>{e(t)}</h3><p>{e(p)}</p></li>' for i, (t, p) in enumerate(c["pick"]))
+    rel = "".join(f'<a class="btn btn-line btn-sm" href="{h}">{e(t)}</a>' for h, t in c["related"])
+    crumbs = f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>{e(c["link"])}</span></nav>'
+    return head(c["title"], c["description"], path, f"{SITE}/films/callstream.jpg", schema, preload=PHOTO) + f"""
+<section class="hero sub" aria-labelledby="h1">
+  <div class="container">
+    <div class="hero-panel solo">
+      {crumbs}
+      <div class="label" data-hi style="margin-bottom:22px">Comparison · Urdu voice AI in Pakistan</div>
+      {h1(c["h1"])}
+      <p class="lede">{e(c["lede"])}</p>
+      <div class="actions" data-hi><a href="{WHATSAPP}" class="btn btn-ink" target="_blank" rel="noopener">Ask which fits you{ARROW}</a><a href="/ai-calling-agent-pakistan" class="btn btn-line">See the calling agent</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="cmp-h">
+  <div class="container">
+    <div class="sec-head">
+      <div><div class="label" data-rv>Side by side</div><h2 id="cmp-h" data-rv>Three lines, <span class="dim">compared.</span></h2></div>
+      <div class="side"><p class="lede" data-rv>Prices depend on your call volume and the line, so they aren't listed here. I quote after a free call.</p></div>
+    </div>
+    <div class="cmp-wrap" data-rv tabindex="0" role="region" aria-labelledby="cmp-h"><table class="cmp"><thead><tr>{head_row}</tr></thead><tbody>{body}</tbody></table></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" aria-labelledby="pick-h">
+  <div class="container">
+    <div class="sec-head">
+      <div><div class="label" data-rv>Short answer</div><h2 id="pick-h" data-rv>Which one <span class="dim">should you pick?</span></h2></div>
+    </div>
+    <ul class="offer">{pick}</ul>
+    <div class="actions" data-rv style="margin-top:28px">{rel}</div>
+  </div>
+</section>
+""" + contact("Not sure which line fits?", "Send me your call volume.") + foot()
+
+
 def not_found_page() -> str:
     """Served by Vercel for any missing path. noindex, no canonical."""
     links = "".join(f'<a class="btn btn-line btn-sm" href="{h}">{e(t)}</a>' for h, t in
@@ -1436,7 +1557,7 @@ def project_card(p: dict) -> str:
 def projects_page() -> str:
     path = "/projects"
     title = f"Portfolio: all {len(PROJECTS)} projects by {NAME}"
-    desc = f"Rayyan Khan's full portfolio. Every AI agent, voice system, automation pipeline, platform and website {NAME} has shipped: {len(PROJECTS)} projects, most with a walkthrough film."
+    desc = f"All {len(PROJECTS)} projects {NAME} has shipped: AI agents, voice systems, automation pipelines and websites, most with a walkthrough film."
     schema = [
         {"@type": "CollectionPage", "@id": f"{SITE}{path}#page", "name": f"All {len(PROJECTS)} projects", "description": desc, "url": f"{SITE}{path}",
          "author": person(), "mainEntity": {"@type": "ItemList", "itemListElement": [
@@ -1477,17 +1598,19 @@ def main() -> None:
     (ROOT / "projects.html").write_text(projects_page(), encoding="utf-8")
     (ROOT / "about.html").write_text(about_page(), encoding="utf-8")
     (ROOT / "404.html").write_text(not_found_page(), encoding="utf-8")
+    (ROOT / f"{COMPARE['slug']}.html").write_text(compare_page(), encoding="utf-8")
     (ROOT / "index.html").write_text(home_page(), encoding="utf-8")
     write_sitemap()
-    print(f"built the homepage, the {len(PROJECTS)}-project archive, {len(CASES)} case studies, {len(SERVICES)} service pages, /about and sitemap.xml")
+    print(f"built the homepage, the {len(PROJECTS)}-project archive, {len(CASES)} case studies, {len(SERVICES)} service pages, the comparison page, /about and sitemap.xml")
 
 
 def write_sitemap() -> None:
-    """Every generated page, plus the hand-written pages in HAND_PAGES. lastmod is the build date
-    (FILM_DATE) for generated pages, or a service's own "lastmod"; bump it when content changes."""
-    entries = ([(p, FILM_DATE) for p in ["/", "/projects", "/about"]]
-               + [(f"/{s['slug']}", s.get("lastmod", FILM_DATE)) for s in SERVICES]
-               + [(f"/work/{c['slug']}", FILM_DATE) for c in CASES] + HAND_PAGES)
+    """Every generated page, plus the hand-written pages in HAND_PAGES. lastmod is PAGES_DATE for
+    generated pages, or a service's own "lastmod"; bump it when content changes."""
+    entries = ([(p, PAGES_DATE) for p in ["/", "/projects", "/about"]]
+               + [(f"/{s['slug']}", s.get("lastmod", PAGES_DATE)) for s in SERVICES]
+               + [(f"/{COMPARE['slug']}", PAGES_DATE)]
+               + [(f"/work/{c['slug']}", PAGES_DATE) for c in CASES] + HAND_PAGES)
     urls = "".join(f"  <url>\n    <loc>{SITE}{p}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n" for p, d in entries)
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
