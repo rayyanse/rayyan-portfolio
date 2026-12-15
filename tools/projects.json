@@ -2,8 +2,8 @@
  {
   "cat": "ai",
   "tag": "Flagship build",
-  "title": "Jennifer — Autonomous AI Business Employee",
-  "text": "An AI business assistant for real estate agencies. It manages leads, scores intent, tracks follow-ups, searches live market data, keeps property inventory current, and delivers a daily business briefing — all through natural conversation.",
+  "title": "Jennifer: Autonomous AI Business Employee",
+  "text": "An AI business assistant for real estate agencies. It manages leads, scores intent, tracks follow-ups, searches live market data, keeps property inventory current, and delivers a daily business briefing, all through natural conversation.",
   "points": [
    "Agent decides the action from the conversation itself",
    "RAG plus live database context for grounded answers",
@@ -37,7 +37,7 @@
   "tag": "Voice AI · hackathon build",
   "slug": "sebastian",
   "viz": "sebastian",
-  "title": "Sebastian — An AI Teammate Inside Real Calls",
+  "title": "Sebastian: An AI Teammate Inside Real Calls",
   "text": "Sebastian joins ordinary WhatsApp and phone calls on an Android phone. He introduces himself, takes notes quietly, and answers out loud when someone says his name, so both people hear him. When the call ends, the summary lands on WhatsApp and in Notion.",
   "points": [
    "Mid-call actions: web search, booking a follow-up, reading a Notion doc",
@@ -102,7 +102,7 @@
  {
   "cat": "web",
   "tag": "Live site",
-  "title": "ZEPHRA — 3D Garment Configurator",
+  "title": "ZEPHRA: 3D Garment Configurator",
   "text": "A fashion brand site built around a real-time 3D garment viewer. Visitors pick a silhouette and turn the piece around in the browser. There's no product photography anywhere on the page.",
   "points": [],
   "stack": [
@@ -142,7 +142,7 @@
  {
   "cat": "automation",
   "tag": "Client build",
-  "title": "LeadForge — Overnight Lead Engine",
+  "title": "LeadForge: Overnight Lead Engine",
   "text": "A lead engine that works the night shift. At midnight it scrapes job boards, X, LinkedIn, Reddit, Threads, Instagram and Facebook groups, an AI judge keeps only real buying signals, and Claude writes a ready reply for every lead.",
   "points": [
    "Scrape → AI judge → AI-written reply → pre-filled, never auto-sent",
@@ -174,7 +174,7 @@
   "tag": "SEO tool · own product",
   "slug": "seo-ray",
   "viz": "seoray",
-  "title": "SEO-Ray — SEO Audits as Two PDF Reports",
+  "title": "SEO-Ray: SEO Audits as Two PDF Reports",
   "text": "Audits a website on free data sources (technical, on-page, structured data, speed, AI readiness and what Gemini knows about the business), then writes two PDFs: a plain-English one for the owner and a fix checklist for the developer.",
   "points": [
    "Owner report: a health score, where you stand, and a plan grouped by effort",
@@ -198,7 +198,7 @@
   "tag": "AI automation",
   "slug": "job-lead-hunter",
   "viz": "jobhunt",
-  "title": "Job & Lead Hunter — Finds the Work, Drafts the Pitch",
+  "title": "Job & Lead Hunter: Finds the Work, Drafts the Pitch",
   "text": "Pulls fresh jobs and freelance projects from RemoteOK, Remotive, WeWorkRemotely, Hacker News, Reddit and Upwork's public feed, scores each one 0 to 100 against a real profile, drafts a tailored pitch for the best ones and tracks every application on a board.",
   "points": [
    "Scores skill overlap, title fit, location, seniority and freshness",
@@ -220,7 +220,7 @@
   "tag": "Video automation",
   "slug": "product-film-pipeline",
   "viz": "filmpipe",
-  "title": "Product Film Pipeline — Cinematic Product Films, All in Code",
+  "title": "Product Film Pipeline: Cinematic Product Films, All in Code",
   "text": "Turns any product into a motion-graphics film written entirely in code: animated scenes in HTML, an AI voiceover, music and sound effects mixed in, rendered frame by frame. Swap the name, data and script, and a new film renders in about 20 minutes.",
   "points": [
    "Made the Bresco pitch films and eight Call Stream industry films",
@@ -237,7 +237,7 @@
  {
   "cat": "automation",
   "tag": "Client build",
-  "title": "Al Munir UPVC — Self-Running Sales Pipeline",
+  "title": "Al Munir UPVC: Self-Running Sales Pipeline",
   "text": "A sales pipeline for a UPVC windows company that finds its own customers. Every morning it pulls fresh posts from Facebook groups where people ask about windows. An AI voice agent calls each new lead, and a branded PDF quote reaches them on WhatsApp, where an AI assistant handles the replies.",
   "points": [
    "Facebook groups → lead sheet → AI call → priced quote → WhatsApp → AI follow-up",
@@ -287,7 +287,7 @@
  {
   "cat": "automation",
   "tag": "Client build",
-  "title": "Bresco Properties — AI Sales Stack",
+  "title": "Bresco Properties: AI Sales Stack",
   "text": "A Lahore real estate agency's sales pipeline, end to end. AI writes Facebook posts that a person approves, five agents' WhatsApp numbers run campaigns from one dashboard, an AI answers leads in Roman Urdu and English, and a calling agent phones every lead in Urdu.",
   "points": [
    "Posts → WhatsApp campaigns → AI replies with human handoff → Urdu calls",
