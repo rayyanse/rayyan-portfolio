@@ -21,12 +21,17 @@ EMAIL = "agharayyan@gmail.com"
 PHONE = "+92 333 9778846"  # WhatsApp too; the one place to change it on the site (the résumé PDF has its own copy)
 WHATSAPP = "https://wa.me/923339778846"
 UPWORK = "https://www.upwork.com/freelancers/~010f3dc36382e38053"
+# Every profile that is Rayyan, for the Person schema's sameAs on every page. Only his own profiles:
+# a namesake (rayyankhan.online, a different Rayyan Khan in Mardan) outranks him on bare "Rayyan Khan"
+# searches, and matching profiles are how Google tells the two apart. Add new profiles here.
+SAME_AS = ["https://www.linkedin.com/in/rayyan45/", "https://github.com/rayyanse", UPWORK]
 ROOT = Path(__file__).resolve().parent.parent
 # Publish date of these pages and their films (sitemap lastmod, and the day part of FILM_UPLOADED).
 FILM_DATE = "2026-11-16"
 # sitemap lastmod of the generated pages: bump it whenever their content changes (a service can
 # still set its own "lastmod"). 2026-12-01: titles, case order, short answers, comparison page.
-PAGES_DATE = "2026-12-01"
+# 2026-12-23: "Rayyan Khan" and Johar Town in the homepage title, hero and footer.
+PAGES_DATE = "2026-12-23"
 # VideoObject uploadDate. Google wants a full ISO 8601 datetime with a timezone, not a bare date
 # (Search Console flags "missing a timezone" / "invalid datetime"). +05:00 is Pakistan time.
 FILM_UPLOADED = f"{FILM_DATE}T00:00:00+05:00"
@@ -623,7 +628,8 @@ MOTION_FLAG = "(function(){var d=document.documentElement;if(!matchMedia('(prefe
 # Boot screen once per session (homepage). site.js runs it and clears the flag; the 4.5 s cap keeps a failed script from hiding the page.
 BOOT_FLAG = "(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var b=false;try{b=!sessionStorage.getItem('booted')}catch(e){}if(b){d.classList.add('booting');setTimeout(function(){d.classList.remove('booting')},4500)}})();"
 
-HOME_TITLE = f"{NAME}: AI Automation Engineer"
+# Bare "Rayyan Khan" leads: it is the search a namesake was winning (Google PK check, 2026-12-23).
+HOME_TITLE = f"Rayyan Khan: AI Automation Engineer, Lahore | {NAME}"
 HOME_DESC = f"{NAME} (Rayyan Khan) builds AI agents, Urdu voice agents, WhatsApp bots and automation pipelines that run business work on their own."
 STACK = ["n8n", "Make.com", "Claude", "Gemini", "Groq", "OpenRouter", "LiveKit", "ElevenLabs", "Tavily", "WhatsApp API",
          "Google Calendar", "Supabase", "Next.js", "Three.js", "Python"]
@@ -734,7 +740,7 @@ def foot(scripts: str = "") -> str:
       <div><h3>Services</h3>{serv}<a href="/projects">All {len(PROJECTS)} projects</a></div>
       <div><h3>Elsewhere</h3><a href="/about">About</a><a href="{RESUME_PDF}">Résumé</a><a href="mailto:{EMAIL}">Email</a><a href="https://www.linkedin.com/in/rayyan45/" rel="me noopener" target="_blank">LinkedIn</a><a href="https://github.com/rayyanse" rel="me noopener" target="_blank">GitHub</a><a href="{UPWORK}" rel="me noopener" target="_blank">Upwork</a><a href="/seo-ray">SEO-Ray</a><a href="/privacy">Privacy</a></div>
     </div>
-    <div class="foot-base"><span>© 2026 {NAME}</span><span>AI systems engineer · Lahore, PK · remote</span></div>
+    <div class="foot-base"><span>© 2026 {NAME}</span><span>Rayyan Khan · AI automation engineer · Johar Town, Lahore · remote</span></div>
   </div>
 </footer>
 <dialog class="fmodal" id="filmModal" aria-label="Walkthrough film"><button type="button" class="x" aria-label="Close film">×</button><video controls playsinline></video></dialog>
@@ -1143,14 +1149,14 @@ def home_hero() -> str:
       <div class="hero-copy">
         <div class="status" data-hi><span class="pulse" aria-hidden="true"></span>Available for AI automation projects</div>
         {h1(['AI systems that', 'run the work', '<span class="grad">while you sleep.</span>'])}
-        <p class="lede">I'm {NAME}, an AI systems engineer in Lahore. I build <strong>AI agents, voice assistants, WhatsApp bots and automation pipelines</strong> that answer leads, qualify them, update your CRM and hand your team the next action.</p>
+        <p class="lede">I'm {NAME} (Rayyan Khan), an AI automation engineer in Johar Town, Lahore. I build <strong>AI agents, voice assistants, WhatsApp bots and automation pipelines</strong> that answer leads, qualify them, update your CRM and hand your team the next action.</p>
         <div class="actions" data-hi><a href="#work" class="btn btn-ink">See the systems{ARROW}</a><a href="#contact" class="btn btn-line">Book a free automation audit</a></div>
         {facts_dl(stats, 'stats')}
       </div>
       <div class="hero-vis">
         <figure class="me">
           <img src="{PHOTO}" alt="{e(PHOTO_ALT)}" width="400" height="400" fetchpriority="high" />
-          <figcaption><span><b>Rayyan</b> · Lahore, PK</span><span class="live"><span class="pulse" aria-hidden="true"></span>available</span></figcaption>
+          <figcaption><span><b>Rayyan Khan</b> · Johar Town, Lahore</span><span class="live"><span class="pulse" aria-hidden="true"></span>available</span></figcaption>
         </figure>
         <div class="feed" aria-hidden="true" data-depth="1">{notes}</div>
         <span class="feed-label" aria-hidden="true">Example events: what my systems do all day</span>
@@ -1276,7 +1282,7 @@ def home_page() -> str:
          "description": "Builds AI agents, voice assistants, automation pipelines and full-stack dashboards for businesses.",
          "address": {"@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK"},
          "knowsAbout": ["AI agents", "Voice AI", "Workflow automation", "n8n", "WhatsApp automation", "Retrieval-augmented generation"],
-         "sameAs": ["https://www.linkedin.com/in/rayyan45/", "https://github.com/rayyanse", UPWORK]},
+         "sameAs": SAME_AS},
         {"@type": "WebSite", "@id": f"{SITE}/#website", "url": f"{SITE}/", "name": NAME, "alternateName": "Rayyan Khan portfolio", "publisher": {"@id": f"{SITE}/#person"}},
         {"@type": "ItemList", "name": "Case studies", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/work/{s}", "name": CASE_BY[s]["name"]} for i, s in enumerate(HOME_CASES)]},
@@ -1298,7 +1304,7 @@ def about_page() -> str:
          "mainEntity": {"@type": "Person", "@id": f"{SITE}/#person", "name": NAME, "url": f"{SITE}/", "image": f"{SITE}{PHOTO_JPG}",
                         "jobTitle": ROLE, "description": SUMMARY,
                         "alumniOf": {"@type": "CollegeOrUniversity", "name": "University of Management and Technology"},
-                        "sameAs": ["https://www.linkedin.com/in/rayyan45/", "https://github.com/rayyanse", UPWORK]}},
+                        "sameAs": SAME_AS}},
         crumbs_schema([("Home", "/"), ("About", path)]),
     ]
     years = 2026 - 2021
@@ -1325,14 +1331,14 @@ def about_page() -> str:
         <nav class="crumbs" aria-label="Breadcrumb" data-hi><a href="/">Home</a><span aria-hidden="true">/</span><span>About</span></nav>
         <div class="status" data-hi><span class="pulse" aria-hidden="true"></span>Open to full-time AI engineering roles</div>
         {h1(['I build AI', 'that does the job,', '<span class="grad">not the demo.</span>'])}
-        <p class="lede">I'm {NAME}, an <strong>{e(ROLE.lower())}</strong> in Lahore. I built the AI department at VideosGeeks from zero. Before that: four years of websites, automation and a mobile app. Now I ship voice agents, AI agents and WhatsApp systems for clients, and I'm looking for a team to build them with full time.</p>
+        <p class="lede">I'm {NAME} (Rayyan Khan), an <strong>{e(ROLE.lower())}</strong> in Lahore. I built the AI department at VideosGeeks from zero. Before that: four years of websites, automation and a mobile app. Now I ship voice agents, AI agents and WhatsApp systems for clients, and I'm looking for a team to build them with full time.</p>
         <div class="actions" data-hi>{cv}<a href="mailto:{EMAIL}?subject=AI%20engineering%20role" class="btn btn-line">Email me about a role</a></div>
         {facts_dl(facts, 'stats')}
       </div>
       <div class="hero-vis">
         <figure class="me">
           <img src="{PHOTO}" alt="{e(PHOTO_ALT)}" width="400" height="400" fetchpriority="high" />
-          <figcaption><span><b>Rayyan</b> · Lahore, PK</span><span class="live"><span class="pulse" aria-hidden="true"></span>open to roles</span></figcaption>
+          <figcaption><span><b>Rayyan Khan</b> · Johar Town, Lahore</span><span class="live"><span class="pulse" aria-hidden="true"></span>open to roles</span></figcaption>
         </figure>
       </div>
     </div>
